@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Анастасия Сеченых — Б — два визуала</title>
+<title>Анастасия Сеченых — продуктовый дизайнер</title>
 <style>
 @font-face{font-family:Onest;src:url('onest-variable.ttf') format('truetype');font-style:normal;font-weight:100 900;font-display:swap}
 :root{--edge:32px;--sidebar:280px;--gap:96px;--ink:#242424;--muted:#686868;--navy:#293858;--line:#e0e2e5;font-family:Onest,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
@@ -474,7 +474,43 @@ body[data-view="wizard"][data-layout="wide"] main#main-content{right:var(--edge)
 </style>
 <style>
 #research-case .reading>.research-decisions{margin-top:24px}
-</style></head>
+</style><style>
+/* Mobile and tablet: one scroll column; desktop remains unchanged. */
+@media(max-width:800px),(max-height:420px) and (max-width:1000px){
+ html,body{height:auto;overflow:auto;overscroll-behavior:auto}
+ body[data-layout] .profile{position:relative;inset:auto;width:100%;max-width:760px;margin-inline:auto;padding:24px 20px 32px;gap:22px}
+ body[data-layout] .contacts{width:100%;max-width:none}
+ body[data-layout] .contacts a{min-height:44px;font-size:14px}
+ body[data-layout] main#main-content,body[data-view="wizard"][data-layout] main#main-content,body[data-view="case"][data-layout] main#main-content{position:relative;inset:auto;width:100%;max-width:760px;margin-inline:auto;padding:0 20px 40px;overflow:visible;overscroll-behavior:auto;container-type:inline-size}
+ body:is([data-view="wizard"],[data-view="case"]) .profile{display:none!important}
+ body:is([data-view="wizard"],[data-view="case"]) main#main-content{padding-top:12px}
+ body[data-layout] .case-detail{width:100%;max-width:100%}
+ :is(#wizard-case,#research-case) .top{padding:4px 0 14px}
+ :is(#wizard-case,#research-case) .case-close{min-width:44px;min-height:44px}
+ :is(#wizard-case,#research-case) .section{display:grid;grid-template-columns:minmax(0,1fr);row-gap:14px;margin-top:clamp(48px,8vw,64px)}
+ :is(#wizard-case,#research-case) .section>h2,:is(#wizard-case,#research-case) .section>:not(h2):not(.figure){grid-column:1;grid-row:auto}
+ :is(#wizard-case,#research-case) .section>h2{margin:0}
+ :is(#wizard-case,#research-case) .section>.figure{margin-top:20px}
+ :is(#wizard-case,#research-case) .reading{max-width:100%}
+ :is(#wizard-case,#research-case) .footer{grid-template-columns:minmax(0,1fr)}
+ :is(#wizard-case,#research-case) .footer .next-case{grid-column:1;min-height:44px}
+ .cases[data-mode="gallery"],.cases[data-mode="wide"]{width:100%;row-gap:52px}
+ .cases[data-mode="gallery"] .case-link{grid-template-columns:1fr;gap:16px}
+ .cases[data-mode="gallery"] .copy{grid-column:1;grid-row:2}
+ .cases[data-mode="gallery"] .title,.cases[data-mode="wide"] .title{font-size:clamp(20px,3.3vw,24px)}
+ .cases[data-mode="gallery"] .description,.cases[data-mode="wide"] .description{font-size:15px;line-height:1.5}
+ body[data-layout] .home-extras{width:100%;margin-top:88px;gap:72px}
+ body[data-layout="wide"]{--wide-card:100%;--wide-inset:0px}
+}
+@media(max-width:530px){
+ .cases[data-mode="gallery"] .visual,.cases[data-mode="gallery"] .install .visual{grid-template-columns:minmax(0,1fr)}
+ .cases[data-mode="gallery"] .extra-stage{display:none!important}
+ .cases[data-mode="gallery"] .main-stage,.cases[data-mode="gallery"] .install .main-stage{aspect-ratio:1.65}
+ :is(#wizard-case,#research-case) .facts{gap:16px 12px}
+ :is(#wizard-case,#research-case) .facts dd{overflow-wrap:anywhere}
+}
+</style>
+</head>
 <body data-layout="gallery">
 <aside class="profile">
 <div class="profile-content">
@@ -695,7 +731,7 @@ stopWheel();
 document.body.dataset.view=next==='home'?'home':(next==='wizard'||next==='research')?'wizard':'case';
 home.hidden=next!=='home';extras.hidden=next!=='home';wizard.hidden=next!=='wizard';research.hidden=next!=='research';craft.hidden=next!=='craft';
 current=next;
-document.title=next==='wizard'?'Установщик аналитических приложений — Анастасия Сеченых':next==='research'?'Исследование — Анастасия Сеченых':next==='craft'?'Мобильное приложение для поиска идей рукоделия — Анастасия Сеченых':'Анастасия Сеченых — продуктовый дизайнер';
+document.title=next==='wizard'?'Установщик аналитических приложений — Анастасия Сеченых':next==='research'?'UX-исследование в условиях закрытого контура — Анастасия Сеченых':next==='craft'?'Мобильное приложение для поиска идей рукоделия — Анастасия Сеченых':'Анастасия Сеченых — продуктовый дизайнер';
 const y=next==='home'?lastHomeScroll:0;
 requestAnimationFrame(()=>{main.scrollTo({top:y,behavior:'instant'});window.scrollTo({top:y,behavior:'instant'});});
 }
