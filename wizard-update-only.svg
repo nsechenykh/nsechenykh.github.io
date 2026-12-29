@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 340" font-family="Segoe UI, Arial, sans-serif"><defs>
+    <marker id="arb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1l8 4-8 4" fill="none" stroke="#3B5BDB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  </defs><rect width="1600" height="340" fill="#F1F2F7"/><g transform="translate(0 -397)">
+  
+  <g stroke="#3B5BDB" stroke-width="2" marker-end="url(#arb)">
+    <line x1="324" y1="567" x2="362" y2="567"/>
+    <line x1="992" y1="567" x2="1030" y2="567"/>
+  </g>
+  <rect x="80" y="492" width="240" height="150" rx="16" fill="#fff"/>
+  <rect x="100" y="510" width="112" height="26" rx="13" fill="#E8EDFC"/><text x="156" y="528" font-size="13" font-weight="600" fill="#3B5BDB" text-anchor="middle">Маркетплейс</text>
+  <text x="100" y="574" font-size="19" font-weight="600" fill="#15171C">Автор выпустил</text>
+  <text x="100" y="598" font-size="19" font-weight="600" fill="#15171C">обновление</text>
+
+  <rect x="368" y="492" width="620" height="150" rx="16" fill="#fff" stroke="#3B5BDB" stroke-width="2.5"/>
+  <rect x="388" y="510" width="150" height="26" rx="13" fill="#3B5BDB"/><text x="463" y="528" font-size="13" font-weight="600" fill="#fff" text-anchor="middle">Визард установки</text>
+  <g transform="translate(388 562)" stroke="#3B5BDB" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M22 6a14 14 0 1 0 4 10"/><path d="M22 0v7h-7"/>
+  </g>
+  <text x="434" y="574" font-size="19" font-weight="600" fill="#15171C">Открывается снова</text>
+  <text x="434" y="598" font-size="19" font-weight="600" fill="#15171C">и проводит по тем же шагам</text>
+
+  <rect x="1036" y="492" width="380" height="150" rx="16" fill="#E3F3EA" stroke="#1F8A5B" stroke-width="2"/>
+  <circle cx="1068" cy="523" r="13" fill="#1F8A5B"/><path d="M1061 523l5 5 9-10" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="1056" y="574" font-size="19" font-weight="600" fill="#15171C">Обновление установлено,</text>
+  <text x="1056" y="598" font-size="19" font-weight="600" fill="#15171C">ничего не нужно отвязывать</text>
+
+  </g></svg>
