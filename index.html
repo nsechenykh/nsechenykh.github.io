@@ -34,7 +34,7 @@ main{position:fixed;top:var(--edge);bottom:var(--edge);left:calc(var(--edge) + v
 .extra-stage{display:none;background:#e9eaed;align-items:center;justify-content:center;padding:5%}
 .extra-stage img{filter:drop-shadow(0 6px 9px #1b253517)}
 .visual{min-width:0}
-@media(hover:hover){.case-link:hover .title{color:var(--navy)}.case-link:hover .main-stage img{transform:scale(1.02)}}
+@media(hover:hover){a.case-link:hover .title{color:var(--navy)}a.case-link:hover .main-stage img{transform:scale(1.02)}}
 /* A — text on the left, one generous image, no surrounding card frame. */
 .cases[data-mode="side"] .case-link{grid-template-columns:minmax(0,.76fr) minmax(0,1.38fr);gap:clamp(22px,3.2cqw,46px);padding-bottom:36px;border-bottom:1px solid var(--line)}
 .cases[data-mode="side"] .copy{padding:5px 0 0}
@@ -112,7 +112,7 @@ main{position:fixed;top:var(--edge);bottom:var(--edge);left:calc(var(--edge) + v
 .cases[data-mode="gallery"] .visual,.cases[data-mode="gallery"] .install .visual{display:block;width:100%}
 .cases[data-mode="gallery"] .extra-stage{display:none!important}
 .cases[data-mode="gallery"] .main-stage,.cases[data-mode="gallery"] .single-visual .stage,.cases[data-mode="gallery"] .install .main-stage{aspect-ratio:1.65;border-radius:6px}
-.cases[data-mode="gallery"] .main-stage img,.cases[data-mode="gallery"] .card:hover .main-stage img,.cases[data-mode="gallery"] .case-link:hover .main-stage img{transform:none;transition:none}
+.cases[data-mode="gallery"] .main-stage img,.cases[data-mode="gallery"] .card:hover .main-stage img,.cases[data-mode="gallery"] a.case-link:hover .main-stage img{transform:none;transition:none}
 .cases[data-mode="gallery"] .install .main-stage{padding:7%}
 @container (max-width:750px){.cases[data-mode="gallery"]{width:96%;gap:28px 16px}}
 @container (max-width:600px){.cases[data-mode="gallery"] .copy{grid-template-columns:1fr}.cases[data-mode="gallery"] .copy .category,.cases[data-mode="gallery"] .copy .tags{grid-column:1;grid-row:auto;margin-top:0}}
@@ -533,6 +533,16 @@ body[data-view="wizard"][data-layout="wide"] main#main-content{right:var(--edge)
  body[data-layout]:not([data-view="wizard"]):not([data-view="case"]) main#main-content{padding-bottom:calc(108px + env(safe-area-inset-bottom,0px))}
 }
 </style>
+<style id="home-preview-reveal-style">
+html.home-previews-loading .cases .case-link:not(.preview-ready) .stage{background:#f1f2f4!important;box-shadow:none!important}
+html.home-previews-loading .cases .case-link:not(.preview-ready) .stage>*{visibility:hidden}
+html.home-previews-loading .cases .case-link.preview-ready .visual{animation:home-preview-reveal .36s cubic-bezier(.2,.65,.3,1) both}
+html.home-previews-loading .cases .stage.preview-error{background:#f1f2f4!important;box-shadow:none!important}
+html.home-previews-loading .cases .stage.preview-error>*{visibility:hidden}
+@keyframes home-preview-reveal{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){html.home-previews-loading .cases .case-link.preview-ready .visual{animation:none}}
+</style>
+<script>document.documentElement.classList.add('home-previews-loading');</script>
 </head>
 <body data-layout="gallery">
 <aside class="profile">
@@ -577,9 +587,9 @@ body[data-view="wizard"][data-layout="wide"] main#main-content{right:var(--edge)
 <div class="stage main-stage dashboard-cover"><img src="dashboard-scripts.jpg" alt="Крупный фрагмент дашборда мониторинга выполнения скриптов: показатели, таблица и графики"></div>
 <div class="stage extra-stage dashboard-detail"><div class="research-board-frame"><img src="miro.jpg" alt="Рабочая доска Miro: задачи пользователей, метрики и примеры визуализаций"></div></div></div>
 </a>
-<a class="case-link craft" href="#craft">
+<article class="case-link craft">
 <div class="copy">
-<div class="tags"><span>B2C</span><span>Мобильное приложение</span></div>
+<div class="tags"><span>B2C</span><span>Мобильное приложение</span><span>В работе</span></div>
 <h2 class="title">Мобильное приложение для&nbsp;поиска идей рукоделия</h2>
 <p class="description">Проектирую приложение, которое подбирает идеи для&nbsp;рукоделия по&nbsp;материалам, уже имеющимся дома.</p>
 </div>
@@ -624,7 +634,7 @@ body[data-view="wizard"][data-layout="wide"] main#main-content{right:var(--edge)
   </div>
 </div>
 </div>
-</a>
+</article>
 
 </section>
 <div class="home-extras">
@@ -678,7 +688,7 @@ body[data-view="wizard"][data-layout="wide"] main#main-content{right:var(--edge)
 <section class="section"><h2>От&nbsp;гипотез к&nbsp;требованиям</h2><div class="reading"><p>Ответы синтетических респондентов систематизировала в&nbsp;Miro, выделяя общие и&nbsp;специфические потребности разных групп. На&nbsp;основе этих материалов и&nbsp;экспертного интервью формулировала вопросы, на&nbsp;которые должен отвечать дашборд, определяла необходимые данные и&nbsp;подбирала способы визуализации.</p><p><strong>Синтетические интервью использовала для&nbsp;формирования гипотез, а&nbsp;не&nbsp;для&nbsp;их валидации.</strong> При&nbsp;принятии решений учитывала исходные требования и&nbsp;доступные данные.</p></div><figure class="figure"><img src="miro.jpg" alt="Рабочая доска Miro: предполагаемые пользователи, задачи, метрики и срезы, вопросы и примеры визуализаций" width="1920" height="1080" loading="lazy"><figcaption>Рабочая доска Miro: от&nbsp;пользовательских задач и&nbsp;метрик к&nbsp;вопросам и&nbsp;вариантам визуализации.</figcaption></figure></section>
 <section class="section"><h2>Результаты редизайна</h2><div class="reading"><p>Экспертное интервью и&nbsp;моделирование пользовательских сценариев помогли определить приоритетную задачу дашборда&nbsp;— оперативное обнаружение ошибок и&nbsp;аномалий в&nbsp;работе скриптов.</p><p>На&nbsp;основе сформированных гипотез я пересмотрела информационную архитектуру дашборда:</p><ul class="redesign-list"><li><strong>Выделила ключевые показатели:</strong> количество запусков, ошибки и&nbsp;длительность выполнения с&nbsp;дополнительным контекстом для&nbsp;оценки отклонений.</li><li><strong>Приоритизировала оперативную диагностику:</strong> вынесла сводку по&nbsp;скриптам и&nbsp;информацию об&nbsp;ошибках выше исторической статистики.</li><li><strong>Упростила переход к&nbsp;детальному анализу:</strong> связала ключевые показатели с&nbsp;соответствующими разделами аналитики.</li></ul><p>Адаптировала решение к&nbsp;возможностям конструктора Proceset и&nbsp;собрала рабочий прототип на&nbsp;тестовых данных. После обсуждения с&nbsp;командой дашборд был реализован аналитиком и&nbsp;использован для&nbsp;мониторинга.</p><div class="results-metrics"><div class="metrics" aria-label="Оценочные результаты редизайна"><div class="metric"><strong>1–3 дня</strong><div class="metric-label">Потенциальная экономия трудозатрат аналитика при&nbsp;повторном внедрении шаблона</div><small>За&nbsp;счёт переиспользования структуры и&nbsp;оформления</small></div><div class="metric"><strong>≈ 50%</strong><div class="metric-label">Оценочное сокращение времени первичной диагностики ошибок</div><small>С&nbsp;16 до&nbsp;8 секунд по&nbsp;модели сценария</small></div></div></div></div><figure class="figure redesign-comparison"><div><span class="comparison-label">До</span><img src="dashboard-scripts-before.png" alt="Воссозданный исходный дашборд: 7 равнозначных метрик, графики над таблицей" loading="lazy"><span class="comparison-caption">Воссозданный исходный дашборд: 7&nbsp;метрик, историческая динамика выше таблицы.</span></div><div><span class="comparison-label">После</span><div class="comparison-crop"><img src="dashboard-scripts.jpg" alt="Реализованный дашборд: 3 группы показателей, таблица над графиками" width="1920" height="862" loading="lazy"></div><span class="comparison-caption">3&nbsp;смысловых блока и&nbsp;таблица со&nbsp;статусами сразу под&nbsp;ними.</span></div></figure></section>
 <section class="section"><h2>Роль и&nbsp;зона ответственности</h2><div class="reading"><p>Самостоятельно определила подход к&nbsp;исследованию в&nbsp;условиях закрытого контура: подготовила и&nbsp;провела экспертное интервью, а&nbsp;по&nbsp;собственной инициативе опробовала 2 формата синтетических интервью с&nbsp;помощью ИИ.</p><p>Систематизировала гипотезы в&nbsp;Miro, сопоставила их с&nbsp;результатами экспертного интервью и&nbsp;сформулировала требования к&nbsp;информационной архитектуре и&nbsp;сценариям взаимодействия. Также разработала шаблон для&nbsp;систематизации результатов UX-аудита дашбордов.</p></div></section>
-<footer class="footer"><a class="next-case" href="#craft" aria-label="Следующий кейс: Мобильное приложение для идей рукоделия"><span>Следующий кейс: Мобильное приложение для&nbsp;идей рукоделия</span><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></footer>
+<footer class="footer"><a class="next-case" href="#cases" aria-label="К списку кейсов"><span>К&nbsp;списку кейсов</span><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5m6-6-6 6 6 6"/></svg></a></footer>
 </article><article class="case-detail" id="craft-case" hidden>
 <nav class="top"><a class="back" href="#cases"><span class="arr">←</span> Все кейсы</a></nav>
 <header>
@@ -743,7 +753,7 @@ window.addEventListener('resize', stopWheel);
 const home=document.querySelector('.cases'), extras=document.querySelector('.home-extras'), wizard=document.querySelector('#wizard-case'), research=document.querySelector('#research-case'), craft=document.querySelector('#craft-case');
 let lastHomeScroll=0, current='home';
 function go(){
-const next=location.hash==='#wizard'?'wizard':location.hash==='#research'?'research':location.hash==='#craft'?'craft':'home';
+const next=location.hash==='#wizard'?'wizard':location.hash==='#research'?'research':'home';
 if(next===current)return;
 if(current==='home')lastHomeScroll=main.scrollTop||window.scrollY;
 stopWheel();
@@ -777,6 +787,38 @@ document.querySelectorAll('.case-detail img').forEach(img=>{
 });
 box.addEventListener('close',()=>{pic.removeAttribute('src');if(zoomSource?.isConnected)zoomSource.focus({preventScroll:true});zoomSource=null});
 box.querySelector('button').addEventListener('click',()=>box.close());box.addEventListener('click',e=>{if(e.target===box)box.close()});
+})();
+</script>
+<script id="home-preview-reveal-script">
+(() => {
+  const cards = [...document.querySelectorAll('.cases .case-link')];
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
+  const ready = img => (async () => {
+    if (!img.complete) await new Promise(resolve => {
+      const done = () => { img.removeEventListener('load', done); img.removeEventListener('error', done); resolve(); };
+      img.addEventListener('load', done);
+      img.addEventListener('error', done);
+      if (img.complete) done();
+    });
+    if (!img.naturalWidth) {
+      img.closest('.stage')?.classList.add('preview-error');
+      return;
+    }
+    if (typeof img.decode === 'function') await img.decode().catch(() => {});
+  })();
+  const entries = cards.map(card => ({
+    card,
+    ready: Promise.all([...card.querySelectorAll('.visual img')].map(ready))
+  }));
+  let previous = Promise.resolve();
+  entries.forEach((entry, index) => {
+    const reveal = Promise.all([previous, entry.ready]).then(async () => {
+      if (index && !reduced) await delay(80);
+      entry.card.classList.add('preview-ready');
+    });
+    previous = Promise.race([reveal, delay(5000)]);
+  });
 })();
 </script>
 </body>
